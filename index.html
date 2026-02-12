@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLIDMAN - Calisthenics Coaching</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2a2a2a;
+            --light-gray: #3a3a3a;
+            --accent-red: #B11226;
+            --accent-gold: #B08D57;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Oswald', 'Arial Black', sans-serif;
+            background-color: var(--primary-black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', 'Arial Black', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--accent-gold);
+        }
+
+        h3 {
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            color: var(--accent-gold);
+        }
+
+        p {
+            font-family: 'Roboto', sans-serif;
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            margin-bottom: 1.5rem;
+            color: var(--off-white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-red);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.5);
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.4) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            margin-bottom: 2rem;
+            color: var(--off-white);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .park-highlight {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: clamp(0.9rem, 1.5vw, 1rem);
+            letter-spacing: 1px;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-red);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(177, 18, 38, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #9a0e1f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(177, 18, 38, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-black);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: clamp(3rem, 5vw, 5rem) 0;
+            background-color: var(--dark-gray);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 3vw, 2rem);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-red);
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background-color: var(--medium-gray);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 3px solid var(--accent-red);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Exercise Programs */
+        .programs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .program-card {
+            background-color: var(--medium-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .program-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .program-content {
+            padding: 2rem;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .program-title {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .program-description {
+            margin-top: 1rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Park Info Section */
+        .park-info {
+            background-color: var(--medium-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .park-info h3 {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .park-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .park-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--off-white);
+        }
+
+        .park-feature i {
+            color: var(--accent-red);
+        }
+
+        /* Location Section */
+        .location-section {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .location-image {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+        }
+
+        .location-details {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0) 100%);
+            padding: 1.5rem;
+            color: var(--white);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--medium-gray);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--light-gray);
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            color: var(--white);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-red);
+            box-shadow: 0 0 0 2px rgba(177, 18, 38, 0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-black);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-whatsapp {
+            margin-top: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .programs {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-black);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .park-features {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .row {
+                flex-direction: column !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content {
+                padding: 0 1rem;
+            }
+            
+            .feature-card, .program-content, .park-info, .contact-form {
+                padding: 1.5rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* Fire arm icon animation */
+        @keyframes fire-pulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            50% {
+                transform: scale(1.1);
+                filter: brightness(1.2) saturate(1.3);
+            }
+        }
+
+        .fire-arm-icon {
+            animation: fire-pulse 2s infinite;
+        }
+
+        /* Loading Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">SOLIDMAN</a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                <li><a href="#" class="nav-link" data-page="privacy">Privacy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div class="page active" id="home">
+        <section class="hero">
+            <div class="hero-bg" style="background-image: url('https://z-cdn-media.chatglm.cn/files/97c47fa4-ec82-4fc5-9d0c-0769923aca8d.jpg?auth_key=1870561497-c346f55029e342e78bcccdfe16a4fc11-0-d0aeb535b37c24b13c3dc6862aff6e23')"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">SOLIDMAN</h1>
+                <p class="hero-subtitle">Calisthenics is the ultimate bodyweight training discipline. Build strength, control, and a solid body <span class="park-highlight">in the park</span>, anywhere, anytime. Perfect for beginners and pros alike. Discipline. Focus. Real results. No excuses.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Why Calisthenics?</h2>
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon fire-arm-icon">
+                            <i class="fas fa-fire-flame-curved"></i>
+                        </div>
+                        <h3>Build Real Strength</h3>
+                        <p>Develop functional strength that translates to everyday life and advanced athletic performance.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <h3>Train in Nature</h3>
+                        <p>Experience the freedom of outdoor workouts in parks. Fresh air, natural surroundings, and no gym fees.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Mental Discipline</h3>
+                        <p>Cultivate focus, resilience, and mental toughness through progressive challenges.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Visible Results</h3>
+                        <p>Transform your physique with lean muscle, definition, and impressive body control.</p>
+                    </div>
+                </div>
+
+                <div class="park-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> TRAINING LOCATIONS</h3>
+                    <p>We conduct our calisthenics sessions in public parks equipped with outdoor fitness equipment. Enjoy the benefits of training in fresh air while using professional-grade calisthenics stations.</p>
+                    <div class="park-features">
+                        <div class="park-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Outdoor Equipment</span>
+                        </div>
+                        <div class="park-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Fresh Air</span>
+                        </div>
+                        <div class="park-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Natural Environment</span>
+                        </div>
+                        <div class="park-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Free Access</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-section">
+                    <img src="https://z-cdn-media.chatglm.cn/files/ead62a00-b8a4-4d1d-914b-e10036073121.jpg?auth_key=1870564988-e8a8e707a107436da574e889e1b0751b-0-e6552702f0109dc496a413e778f6c4fb" alt="Park Training Location" class="location-image">
+                    <div class="location-details">
+                        <h3 style="color: var(--accent-gold); margin-bottom: 1rem;">OUR PREMIER TRAINING LOCATION</h3>
+                        <p>Our main training location features state-of-the-art outdoor fitness equipment in a beautiful park setting. With bright yellow and black calisthenics stations, green artificial turf, and surrounded by palm trees, this is the perfect environment to build strength and transform your body.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Training Programs</h2>
+                <div class="programs">
+                    <div class="program-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/97c47fa4-ec82-4fc5-9d0c-0769923aca8d.jpg?auth_key=1870561497-c346f55029e342e78bcccdfe16a4fc11-0-d0aeb535b37c24b13c3dc6862aff6e23" alt="Strength Training" class="program-image">
+                        <div class="program-content">
+                            <h3 class="program-title">STRENGTH TRAINING</h3>
+                            <p>Build a solid foundation with fundamental calisthenics exercises designed to increase raw strength and muscle mass.</p>
+                            <p class="program-description">Our strength training program focuses on progressive overload through bodyweight movements in <span class="park-highlight">park settings</span>. You'll master the fundamentals while building a powerful core, upper body, and lower body strength using outdoor fitness equipment. This program is perfect for beginners looking to establish a strong base and intermediate athletes wanting to perfect their technique.</p>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/91e746d2-52af-4915-b259-a2e947d0a6b1.jpg?auth_key=1870561497-9f92d1f4d8304e898a856b8ba5257872-0-02f15414a6890aae3f344defb2855181" alt="Advanced Techniques" class="program-image">
+                        <div class="program-content">
+                            <h3 class="program-title">ADVANCED TECHNIQUES</h3>
+                            <p>Master impressive skills and dynamic movements that showcase exceptional body control and strength.</p>
+                            <p class="program-description">Take your calisthenics journey to the next level with our advanced techniques program in <span class="park-highlight">outdoor environments</span>. Learn complex movements that require exceptional strength, balance, and body awareness using park equipment. This program is designed for experienced practitioners ready to challenge themselves with elite-level skills and dynamic combinations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div class="page" id="about">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">About SOLIDMAN</h2>
+                <div class="row" style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h3 style="margin-bottom: 1.5rem;">Our Mission</h3>
+                        <p>At SOLIDMAN, we're dedicated to helping you build discipline, strength, and control through the art of calisthenics. We believe that true fitness comes from mastering your own body in <span class="park-highlight">natural park environments</span>, not from depending on machines or equipment.</p>
+                        <p>Our coaching approach combines proven training methodologies with personalized attention in <span class="park-highlight">outdoor park settings</span>. We utilize public fitness equipment and natural surroundings to create an effective and refreshing training experience that ensures you progress safely and effectively toward your goals.</p>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <img src="https://z-cdn-media.chatglm.cn/files/8a5bc1f6-9950-4521-b7b6-049004a8e943.jpg?auth_key=1870564647-c6558b0210634f96a910ba833efe8db1-0-96753e7d9a699a20f908e5cd14f00936" alt="Park Training" style="width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 4rem; text-align: center;">
+                    <h3 style="margin-bottom: 2rem;">What is Calisthenics?</h3>
+                    <p style="max-width: 800px; margin: 0 auto; font-size: 1.2rem; line-height: 1.8;">
+                        Calisthenics is more than exercise—it's a lifestyle. Using your own body weight in <span class="park-highlight">park environments</span>, you can build incredible strength, muscle control, balance, and endurance. It's the best sport for developing a solid, lean, and athletic body without needing a gym. Every movement teaches discipline, focus, and resilience. At SOLIDMAN, we guide you to unlock your full potential with bodyweight mastery and real results in the great outdoors.
+                    </p>
+                </div>
+
+                <div class="park-info" style="margin-top: 3rem;">
+                    <h3><i class="fas fa-dumbbell"></i> WHY PARK TRAINING?</h3>
+                    <p>Training in parks offers unique advantages that indoor gyms can't match. The combination of fresh air, natural lighting, and outdoor fitness equipment creates the perfect environment for calisthenics excellence.</p>
+                    <div class="park-features">
+                        <div class="park-feature">
+                            <i class="fas fa-sun"></i>
+                            <span>Vitamin D from sunlight</span>
+                        </div>
+                        <div class="park-feature">
+                            <i class="fas fa-wind"></i>
+                            <span>Improved oxygen intake</span>
+                        </div>
+                        <div class="park-feature">
+                            <i class="fas fa-users"></i>
+                            <span>Community atmosphere</span>
+                        </div>
+                        <div class="park-feature">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>No membership fees</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div class="page" id="contact">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <div style="max-width: 700px; margin: 0 auto;">
+                    <p style="text-align: center; margin-bottom: 3rem;">Ready to transform your body and mind with calisthenics in the park? Contact us today to start your journey.</p>
+                    
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" placeholder="Tell us about your fitness goals and which park you'd like to train at..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Privacy Page -->
+    <div class="page" id="privacy">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Privacy Policy</h2>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <p><strong>Effective Date:</strong> January 1, 2023</p>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--white);">Your Privacy Matters</h3>
+                    <p>At SOLIDMAN, we respect your privacy and are committed to protecting your personal information. This policy outlines how we collect, use, and safeguard your data.</p>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--white);">Information We Collect</h3>
+                    <p>We only collect information that you voluntarily provide to us when you contact us or use our services. This may include your name, email address, and any messages you send.</p>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--white);">How We Use Your Information</h3>
+                    <p>We use your information solely to respond to your inquiries, provide coaching services, and improve our offerings. We do not sell, rent, or share your personal information with third parties without your explicit consent.</p>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--white);">No Tracking</h3>
+                    <p>We do not use tracking cookies or analytics tools that monitor your behavior on our website. We believe in transparency and respect for your digital privacy.</p>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--white);">Data Security</h3>
+                    <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--white);">Contact Us</h3>
+                    <p>If you have any questions about this Privacy Policy or how we handle your data, please contact us through the channels provided on our Contact page.</p>
+                    
+                    <p style="margin-top: 3rem;"><em>This Privacy Policy may be updated periodically to reflect changes in our practices. We encourage you to review it regularly.</em></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2023 SOLIDMAN Calisthenics Coaching. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--light-gray);">Training in parks • Building strength naturally</p>
+            <div class="footer-whatsapp">
+                <a href="https://wa.me/1234567890" class="btn btn-whatsapp" target="_blank" style="font-size: 1.1rem; padding: 1.2rem 2.5rem;">
+                    <i class="fab fa-whatsapp"></i> Start Your Journey
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const navLinksContainer = document.getElementById('navLinks');
+            
+            // Handle navigation clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and pages
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    pages.forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding page
+                    const pageId = this.getAttribute('data-page');
+                    document.getElementById(pageId).classList.add('active');
+                    
+                    // Close mobile menu if open
+                    navLinksContainer.classList.remove('active');
+                });
+            });
+            
+            // Mobile menu toggle
+            mobileMenuToggle.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('active');
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const message = document.getElementById('message').value;
+                    
+                    // Create WhatsApp message
+                    const whatsappMessage = `Name: ${name}%0AEmail: ${email}%0AMessage: ${message}`;
+                    const whatsappURL = `https://wa.me/1234567890?text=${whatsappMessage}`;
+                    
+                    // Open WhatsApp
+                    window.open(whatsappURL, '_blank');
+                    
+                    // Reset form
+                    this.reset();
+                });
+            }
+            
+            // Add smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
